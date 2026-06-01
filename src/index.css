@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+@layer base {
+  :root {
+    --blue:       #3B82F6;
+    --blue-dark:  #2563EB;
+    --purple:     #8B5CF6;
+    --cyan:       #06B6D4;
+    --navy:       #060608;
+    --soft-white: #F8FAFC;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    overflow-x: hidden;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  body {
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    background-color: #050507;
+    color: var(--soft-white);
+    overflow-x: hidden;
+    max-width: 100vw;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.28);
+    color: #F8FAFC;
+  }
+
+  /* Restore pointer cursor for interactive elements */
+  a, button, select, [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  {
+  background: linear-gradient(180deg, #3B82F6, #8B5CF6);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(to right, #F8FAFC, #94A3B8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #60A5FA, #3B82F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #A78BFA, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #3B82F6, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass morphism helpers */
+  .glass {
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card {
+    background: rgba(6, 6, 10, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Ambient blobs */
+  .ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* SplitType line-wrapper */
+  .line-wrapper {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* Section label style */
+  .section-label {
+    @apply text-[#3B82F6] text-[11px] tracking-[0.28em] uppercase font-semibold flex items-center gap-4;
+  }
+
+  /* Premium button base */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white rounded-full font-medium
+           shadow-[0_0_24px_rgba(59,130,246,0.3)] transition-all duration-400
+           hover:scale-[1.03] hover:shadow-[0_0_36px_rgba(59,130,246,0.55)] hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply relative rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md text-white font-medium
+           transition-all duration-300 hover:bg-white/[0.08] hover:border-white/25;
+  }
+}
+
+/* ============================================================
+   CUSTOM CURSOR  (positioned via React component)
+   ============================================================ */
+#cursor-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: width 0.18s ease, height 0.18s ease, opacity 0.18s ease;
+}
+#cursor-dot.hovered {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+#cursor-ring.hovered {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 0.06);
+  box-shadow: 0 0 20px rgba(59,130,246,0.25);
+}
+
+/* ============================================================
+   GLOBAL AMBIENT GLOW LAYERS
+   ============================================================ */
+.bg-noise {
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   HERO VIDEO TRANSITION
+   ============================================================ */
+.hero-video {
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   PERSPECTIVE HELPERS
+   ============================================================ */
+.perspective-1000 { perspective: 1000px; }
+.perspective-2000 { perspective: 2000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+
+/* ============================================================
+   ANIMATED GRADIENT BORDER
+   ============================================================ */
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.animated-border {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#060608, #060608) padding-box,
+              conic-gradient(from var(--angle), #3B82F6, #8B5CF6, #06B6D4, #3B82F6) border-box;
+  animation: border-spin 4s linear infinite;
+}
+
+/* ============================================================
+   STAGGER ANIMATION CLASSES (Framer Motion compatible)
+   ============================================================ */
+.reveal-hidden { opacity: 0; transform: translateY(32px); }
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
